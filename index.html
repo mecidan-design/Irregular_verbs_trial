@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Past Simple Quest &middot; Irregular Verbs</title>
+<meta name="description" content="Five self-checking games and exercises to practise the irregular Past Simple verbs, group by group.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   LANDING. Misma familia visual que los cinco archivos de
+   verbos: se reusan TAL CUAL las variables, la tipografia,
+   el fondo de cielo estrellado, el borde negro grueso y la
+   sombra solida sin blur. No se introduce ninguna variable
+   ni ninguna paleta nueva.
+   ========================================================= */
+:root{
+  --gold:#f2b632; --gold-lt:#ffd873; --gold-dk:#9d6d15;
+  --night:#120b30; --royal:#5b2ea8; --teal:#0f7a86;
+  --crimson:#b1263c; --emerald:#1c7f45;
+  --parch:#fdf6e3; --ink:#241605;
+  --head:"Cinzel",Georgia,"Times New Roman",serif;
+  --body:"Poppins","Segoe UI",Arial,Helvetica,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:var(--body); color:var(--ink); min-height:100vh; padding:18px 13px 30px;
+  background:
+    radial-gradient(rgba(255,255,255,.55) 1px, transparent 1.5px) 0 0/37px 37px,
+    radial-gradient(rgba(255,216,115,.45) 1px, transparent 1.4px) 19px 23px/59px 59px,
+    radial-gradient(130% 85% at 50% 0%, rgba(255,216,115,.15), transparent 62%),
+    linear-gradient(165deg,#0d0827 0%,#221046 26%,#4a1d6e 52%,#123f52 79%,#0a2736 100%);
+  background-attachment:fixed;
+}
+.wrap{max-width:900px;margin:0 auto}
+svg.ic{width:1em;height:1em;vertical-align:-.13em;fill:currentColor}
+
+/* ---------- HERO con la imagen de fondo ----------
+   Cuatro capas, en el orden en que las pinta CSS (la primera va ARRIBA):
+     1. el linear-gradient oscuro de los otros archivos, ahora semitransparente
+     2. un velo que oscurece SOLO la franja de abajo, donde cae el texto
+     3. la foto
+     4. el linear-gradient solido original, de respaldo si la foto no carga
+   El texto se ancla abajo (flex-end) para caer siempre sobre la capa 2, asi
+   la legibilidad no depende de que zona de la imagen quede detras.          */
+.hero{
+  position:relative; overflow:hidden;
+  border:5px solid var(--gold); border-radius:22px;
+  box-shadow:0 0 0 4px #150c2f, 13px 13px 0 rgba(0,0,0,.45);
+  padding:20px 18px 22px; margin-bottom:24px;
+  /* El piso tiene que dejar aire para la foto: con 230px en un telefono
+     angosto el velo se la comia entera y el bloque parecia un panel liso. */
+  min-height:clamp(300px, 62vw, 400px);
+  /* El texto va ARRIBA, no abajo: en este cuadro el cielo estrellado esta
+     en la franja de arriba y el heroe con la espada en la mitad de abajo.
+     Con el texto abajo, el velo que lo hace legible borraba justo al heroe. */
+  display:flex; flex-direction:column; justify-content:flex-start;
+  background:
+    linear-gradient(158deg, rgba(26,15,61,.34) 0%, rgba(59,26,94,.10) 52%, rgba(15,58,74,.40) 100%),
+    linear-gradient(to bottom, rgba(9,5,28,.92) 0%, rgba(9,5,28,.55) 34%, rgba(9,5,28,0) 64%),
+    url("assets/hero-banner.jpg") 62% 38%/cover no-repeat,
+    linear-gradient(158deg,#1a0f3d 0%,#3b1a5e 58%,#0f3a4a 100%);
+}
+.hero:before{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(60% 90% at 82% 15%, rgba(255,216,115,.18), transparent 62%);
+}
+.hero > *{position:relative}
+.kicker{
+  font-family:var(--head); font-weight:700; font-size:.72rem; letter-spacing:3.2px;
+  color:var(--gold); text-transform:uppercase; display:block; margin-bottom:6px;
+  text-shadow:0 2px 6px rgba(0,0,0,.9);
+}
+.hero h1{
+  font-family:var(--head); font-weight:900; color:#fff9e8; margin:0;
+  font-size:clamp(1.7rem,7.6vw,3rem); line-height:1.05; letter-spacing:1.2px;
+  text-shadow:0 3px 0 #6a3a00, 0 5px 16px rgba(0,0,0,.85);
+}
+.hero p{
+  font-family:var(--body); color:#e6dcff; margin:.6rem 0 0; font-size:.95rem;
+  font-weight:500; line-height:1.5; text-shadow:0 2px 8px rgba(0,0,0,.9);
+}
+
+/* ---------- tira de instrucciones ---------- */
+.howto{
+  border:4px solid var(--gold); border-radius:16px; padding:13px 16px; margin-bottom:26px;
+  background:linear-gradient(120deg,#241046 0%,#3b1a5e 55%,#10333f 100%);
+  box-shadow:0 0 0 4px #140b2e;
+}
+.howto .ht{
+  font-family:var(--head); font-weight:900; font-size:.82rem; letter-spacing:2.2px;
+  text-transform:uppercase; color:var(--gold-lt); display:flex; align-items:center; gap:8px;
+  margin-bottom:6px;
+}
+.howto p{margin:0; color:#d8c7f5; font-size:.92rem; line-height:1.55}
+
+/* ---------- tarjetas de capitulo ---------- */
+.grid{display:grid; grid-template-columns:1fr; gap:22px; margin-bottom:22px}
+.chap{
+  display:block; text-decoration:none; color:var(--ink); position:relative;
+  background:
+    radial-gradient(rgba(150,110,40,.075) 1px, transparent 1.6px) 0 0/13px 13px,
+    linear-gradient(180deg,#fdf6e3 0%,#f6e9cd 100%);
+  border:4px solid #2b1c07; border-radius:18px; padding:18px 18px 16px;
+  transition:transform .09s, box-shadow .09s;
+}
+/* La rotacion y el color de sombra van por :nth-of-type, igual que en los
+   otros archivos. OJO: la tarjeta final necesita DOS clases para pisarlo. */
+.chap:nth-of-type(4n+1){box-shadow:9px 9px 0 var(--gold-dk); transform:rotate(-.4deg)}
+.chap:nth-of-type(4n+2){box-shadow:9px 9px 0 var(--crimson); transform:rotate(.35deg)}
+.chap:nth-of-type(4n+3){box-shadow:9px 9px 0 var(--teal);    transform:rotate(-.3deg)}
+.chap:nth-of-type(4n+4){box-shadow:9px 9px 0 var(--royal);   transform:rotate(.3deg)}
+.chap:active{transform:translate(5px,5px) rotate(0deg); box-shadow:0 0 0 #2b1c07}
+.chap:focus-visible{outline:4px solid var(--gold); outline-offset:4px}
+@media (hover:hover){ .chap:hover{transform:translate(-2px,-2px) rotate(0deg)} }
+
+.ct{
+  display:inline-flex; align-items:center; gap:6px;
+  font-family:var(--head); font-weight:700; font-size:.7rem; letter-spacing:2px;
+  background:linear-gradient(180deg,var(--gold-lt),var(--gold)); color:#2b1c07;
+  border:3px solid #2b1c07; border-radius:999px; padding:3px 13px; margin-bottom:9px;
+  text-transform:uppercase;
+}
+.chap h2{
+  font-family:var(--head); font-weight:900; font-size:1.3rem; letter-spacing:.5px;
+  margin:0 0 .3rem; line-height:1.15;
+}
+.cs{font-size:.92rem; color:#5c4a2c; margin:0 0 10px; line-height:1.5}
+.cv{
+  font-family:var(--head); font-weight:700; font-size:.76rem; letter-spacing:1.1px;
+  color:#7a5a18; text-transform:uppercase; line-height:1.75; margin:0 0 12px;
+  border-top:2px dashed #cbb08a; padding-top:9px;
+}
+.go{
+  display:inline-flex; align-items:center; gap:7px;
+  font-family:var(--head); font-weight:700; font-size:.9rem; letter-spacing:1px;
+  background:linear-gradient(180deg,var(--gold-lt),var(--gold)); color:#2b1c07;
+  border:3px solid #2b1c07; border-radius:999px; padding:10px 20px;
+  box-shadow:3px 3px 0 #2b1c07;
+}
+
+/* ---------- la prueba final, tratamiento distinto ---------- */
+.chap.master{
+  background:
+    radial-gradient(rgba(255,255,255,.16) 1px, transparent 1.4px) 0 0/26px 26px,
+    linear-gradient(165deg,#180d38 0%,#2c1352 55%,#0e3446 100%);
+  border:6px solid var(--gold); border-radius:20px; color:#fff9e8;
+  box-shadow:0 0 0 5px #140b2e, 11px 11px 0 rgba(0,0,0,.5);
+  transform:rotate(-.25deg); padding:20px 18px 18px;
+}
+.chap.master:active{transform:translate(5px,5px) rotate(0deg); box-shadow:0 0 0 5px #140b2e}
+@media (hover:hover){ .chap.master:hover{transform:translate(-2px,-2px) rotate(0deg)} }
+.chap.master h2{color:#fff9e8; font-size:1.45rem}
+.chap.master .cs{color:#c9bbe8}
+.chap.master .cv{color:var(--gold-lt); border-top-color:#4a3a7a}
+.ct.final{background:linear-gradient(180deg,#ff9db0,var(--crimson)); color:#fff; border-color:#2b1c07}
+
+/* ---------- footer (regla permanente del profesor) ---------- */
+.foot{
+  margin:26px auto 0; max-width:900px; text-align:center;
+  font-family:var(--head); font-weight:700; font-size:.8rem; letter-spacing:1.6px;
+  color:var(--gold-lt); border-top:3px solid var(--gold); padding:15px 10px 4px;
+}
+
+/* ---------- de 720px para arriba, dos columnas ---------- */
+@media (min-width:720px){
+  body{padding:24px 14px 40px}
+  .grid{grid-template-columns:1fr 1fr; gap:26px}
+  .hero{padding:26px 26px 24px}
+  .chap{padding:20px 20px 18px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <!-- La foto es fondo, no <img>, asi que no hay atributo alt donde ponerlo.
+         Este span vacio le da nombre accesible a la imagen SIN envolver el
+         titulo ni la lista: si el role="img" fuera sobre .hero, el lector de
+         pantalla dejaria de leer el texto que hay adentro. -->
+    <span role="img" aria-label="Fantasy castle at night, hero theme"></span>
+    <span class="kicker">5th Form &middot; English</span>
+    <h1>Past Simple Quest</h1>
+    <p>Irregular verbs, group by group. Five chapters of games and exercises that check your answers for you.</p>
+  </header>
+
+  <section class="howto">
+    <div class="ht">
+      <svg class="ic" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M6 2h11a2.5 2.5 0 0 1 2.5 2.5V18a4 4 0 0 0 4 4H8a4 4 0 0 1-4-4V4.5A2.5 2.5 0 0 1 6 2zm2 5h9v2H8zm0 4h9v2H8zm0 4h6v2H8z"/></svg>
+      How to use this
+    </div>
+    <p>Do Chapters I to IV in order, one for each group you study in class. Leave the Final Trial for the end: it mixes all ten groups, like the real test. Nothing is saved, so you can play as many times as you want.</p>
+  </section>
+
+  <div class="grid">
+
+    <a class="chap" href="past-simple-quest/01-groups-1-2-3.html">
+      <span class="ct">Chapter I</span>
+      <h2>The Sword in the Stone</h2>
+      <p class="cs">Groups 1, 2 and 3. Ten verbs that never take -ed.</p>
+      <p class="cv">fly &middot; know &middot; grow &middot; throw &middot; feel &middot; sleep &middot; leave &middot; hit &middot; cut &middot; put</p>
+      <span class="go">Start
+        <svg class="ic" viewBox="0 0 24 24"><path d="M13 2 4 13.5h6L11 22l9-11.5h-6z"/></svg>
+      </span>
+    </a>
+
+    <a class="chap" href="past-simple-quest/02-groups-4-5.html">
+      <span class="ct">Chapter II</span>
+      <h2>The Gate of the Sphinx</h2>
+      <p class="cs">Groups 4 and 5. Thirteen verbs: nine hide an o, four end in -ought.</p>
+      <p class="cv">tell &middot; sell &middot; speak &middot; steal &middot; choose &middot; wake &middot; drive &middot; ride &middot; write &middot; bring &middot; buy &middot; fight &middot; think</p>
+      <span class="go">Start
+        <svg class="ic" viewBox="0 0 24 24"><path d="M13 2 4 13.5h6L11 22l9-11.5h-6z"/></svg>
+      </span>
+    </a>
+
+    <a class="chap" href="past-simple-quest/03-groups-6-7-8.html">
+      <span class="ct">Chapter III</span>
+      <h2>The Tower of Flames</h2>
+      <p class="cs">Groups 6, 7 and 8. Seven verbs, and then the crown is close.</p>
+      <p class="cv">burn &middot; hurt &middot; catch &middot; teach &middot; make &middot; give &middot; come</p>
+      <span class="go">Start
+        <svg class="ic" viewBox="0 0 24 24"><path d="M13 2 4 13.5h6L11 22l9-11.5h-6z"/></svg>
+      </span>
+    </a>
+
+    <a class="chap" href="past-simple-quest/04-final-all-groups.html">
+      <span class="ct">Chapter IV</span>
+      <h2>The Dragon&rsquo;s Labyrinth</h2>
+      <p class="cs">Groups 1 to 8, mixed together and with no group names to help you.</p>
+      <p class="cv">thirty verbs &middot; eight groups &middot; nothing in order</p>
+      <span class="go">Start
+        <svg class="ic" viewBox="0 0 24 24"><path d="M13 2 4 13.5h6L11 22l9-11.5h-6z"/></svg>
+      </span>
+    </a>
+
+  </div>
+
+  <a class="chap master" href="past-simple-quest/05-master-all-groups.html">
+    <span class="ct final">
+      <svg class="ic" viewBox="0 0 24 24"><path d="M3 7.5l4 3.2L12 4l5 6.7 4-3.2-1.9 11.3H4.9z"/></svg>
+      All Ten Groups
+    </span>
+    <h2>The Final Trial</h2>
+    <p class="cs">The big one. Three games you can replay for ever, and then thirty exam sentences worth one point each. Groups 9 and 10 only live here.</p>
+    <p class="cv">thirty-nine verbs &middot; ten groups &middot; speed run + torch trial + sentence duel + 30 points</p>
+    <span class="go">Enter the quest
+      <svg class="ic" viewBox="0 0 24 24"><path d="M13 2 4 13.5h6L11 22l9-11.5h-6z"/></svg>
+    </span>
+  </a>
+
+</div>
+
+<footer class="foot">Copyright Prof Dan M. Mecikovsky</footer>
+</body>
+</html>
